@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadkol Naveen | Professional Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration and Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9', // Sky 500
+                        secondary: '#38bdf8', // Sky 400
+                        dark: '#0f172a', // Slate 900
+                        card: '#1e293b', // Slate 800
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 15px rgba(14, 165, 233, 0.5)' },
+                            '50%': { opacity: .5, boxShadow: '0 0 5px rgba(14, 165, 233, 0.2)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9; 
+        }
+
+        /* Base Utilities */
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Glassmorphism/Card effects */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.3);
+            border-color: rgba(14, 165, 233, 0.4);
+        }
+
+        /* Glowing text effect */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex-shrink-0">
+                    <a href="#home" class="font-heading font-bold text-2xl tracking-tighter text-white">
+                        T<span class="text-primary">N.</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#about" class="text-gray-300 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#skills" class="text-gray-300 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#experience" class="text-gray-300 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Experience</a>
+                        <a href="#contact" class="bg-primary hover:bg-secondary text-white px-5 py-2 rounded-full text-sm font-medium transition-all shadow-lg shadow-primary/30">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-card/95 backdrop-blur-md absolute w-full border-b border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#experience" class="text-gray-300 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">Experience</a>
+                <a href="#contact" class="text-primary block px-3 py-2 rounded-md text-base font-bold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Interactive Canvas Background -->
+        <canvas id="particle-canvas" class="absolute inset-0 z-0"></canvas>
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-dark/50 to-dark z-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-primary font-medium tracking-wide mb-3 animate-[fade-in_1s_ease-out]">Hello, I am</p>
+            <h1 class="font-heading text-5xl md:text-7xl font-extrabold text-white mb-4 tracking-tight animate-[fade-in_1.2s_ease-out]">
+                Tadkol <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300 text-glow">Naveen</span>
+            </h1>
+            
+            <div class="h-12 md:h-16 mb-8 animate-[fade-in_1.4s_ease-out]">
+                <h2 class="text-2xl md:text-4xl font-light text-gray-300">
+                    I am a <span id="typewriter" class="font-semibold text-white border-r-2 border-primary pr-1"></span>
+                </h2>
+            </div>
+            
+            <p class="max-w-2xl mx-auto text-gray-400 text-lg mb-10 animate-[fade-in_1.6s_ease-out]">
+                Result-driven professional with 5+ years of experience leading core distribution center operations, large-scale reverse logistics, and high-volume CFA ecosystems.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-[fade-in_1.8s_ease-out]">
+                <a href="#contact" class="px-8 py-3 w-full sm:w-auto rounded-full bg-primary hover:bg-secondary text-white font-medium transition-all shadow-lg shadow-primary/40 hover:-translate-y-1">
+                    <i class="fas fa-envelope mr-2"></i> Hire Me
+                </a>
+                <a href="#experience" class="px-8 py-3 w-full sm:w-auto rounded-full bg-transparent border border-gray-500 hover:border-white text-white font-medium transition-all hover:bg-white/5 hover:-translate-y-1">
+                    View Experience
+                </a>
+            </div>
+            
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#about" class="text-gray-400 hover:text-primary transition-colors">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-4">Professional <span class="text-primary">Summary</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal-left">
+                    <div class="relative">
+                        <!-- Abstract Design element instead of photo since none was provided -->
+                        <div class="w-full h-80 rounded-2xl bg-gradient-to-br from-card to-slate-900 border border-gray-700 flex items-center justify-center relative overflow-hidden group shadow-2xl">
+                            <div class="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors duration-500"></div>
+                            <i class="fas fa-chart-line text-8xl text-primary/50 group-hover:text-primary transition-colors duration-500 group-hover:scale-110 transform"></i>
+                            <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+                            <div class="absolute -top-4 -left-4 w-32 h-32 bg-cyan-400/20 rounded-full blur-2xl"></div>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="absolute -bottom-6 -right-6 glass-card p-4 rounded-xl flex items-center gap-4 animate-float">
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white text-xl font-bold">
+                                5+
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400 m-0">Years of</p>
+                                <p class="text-white font-bold m-0">Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-7 reveal">
+                    <h3 class="text-2xl font-heading font-semibold mb-4 text-white">Driving Operational Excellence</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        I am an expert in leveraging SAP (WM/MM), advanced automation tools like Power Automate and Excel VBA, and standard operating procedures to maximize stock accuracy.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Having worked with industry giants like <span class="text-white font-medium">Abbott India</span> and <span class="text-white font-medium">Reliance Retail</span>, I specialize in eliminating compliance risks and maintaining elite operational efficiency levels (>99.5%).
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-primary"></i>
+                            <span class="text-gray-300">Cross-functional Leadership</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-primary"></i>
+                            <span class="text-gray-300">Process Improvement Mindset</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-primary"></i>
+                            <span class="text-gray-300">Advanced Data Automation</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-primary"></i>
+                            <span class="text-gray-300">>99.5% Efficiency Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-slate-900/50 relative border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-4">Skills & <span class="text-primary">Capabilities</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-users-cog text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-4">Operations & Leadership</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">CFA Operations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Warehouse Operations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Team Leadership</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">FEFO/FIFO Compliance</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Resource Allocation</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="glass-card rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-4">SAP & Technical Systems</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-sm text-gray-300">SAP WM/MM</span>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-sm text-gray-300">Credit Note</span>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-sm text-gray-300">Infor WMS</span>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-sm text-gray-300">RF Gun Operations</span>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-sm text-gray-300">Inventory Control</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="glass-card rounded-2xl p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-4">Automation & Audit</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Power Automate Workflows</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Excel VBA & Macros</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Custom Alert Systems</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Audit Compliance</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-angle-right text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Multi-Year Doc Retention</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-dark relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-4">Professional <span class="text-primary">Experience</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-slate-700 ml-3 md:ml-0 md:border-none space-y-12">
+                
+                <!-- Experience Item 1 -->
+                <div class="relative md:flex items-center justify-between reveal">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[43px] md:left-1/2 md:-ml-3 w-6 h-6 rounded-full bg-dark border-4 border-primary z-10 shadow-[0_0_10px_#0ea5e9]"></div>
+                    
+                    <!-- Content Left (Empty on desktop for alternating layout, or date) -->
+                    <div class="hidden md:block w-5/12 text-right pr-8">
+                        <h4 class="text-xl font-bold text-white">Incharge - Reverse Logistics & Operations</h4>
+                        <p class="text-primary font-medium">Abbott India Limited (Srishi Enterprise Solutions)</p>
+                        <p class="text-gray-500 text-sm mt-1"><i class="far fa-calendar-alt mr-2"></i>March 2024 - Present</p>
+                        <p class="text-gray-500 text-sm"><i class="fas fa-map-marker-alt mr-2"></i>Hyderabad, TS</p>
+                    </div>
+
+                    <!-- Content Right (Card) -->
+                    <div class="w-full md:w-5/12 pl-8 md:pl-0">
+                        <div class="glass-card p-6 rounded-xl">
+                            <!-- Mobile Header -->
+                            <div class="md:hidden mb-4 border-b border-gray-700 pb-4">
+                                <h4 class="text-xl font-bold text-white">Incharge - Reverse Logistics</h4>
+                                <p class="text-primary font-medium">Abbott India Limited</p>
+                                <p class="text-gray-500 text-sm mt-1">March 2024 - Present</p>
+                            </div>
+                            <ul class="text-gray-400 space-y-3 text-sm">
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>Process Automation:</strong> Designed cloud-based automation using Power Automate, accelerating stakeholder communication by 35%.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>Audit & Compliance:</strong> Instituted strict protocols for quarantine stocks, ensuring 100% adherence to global pharmaceutical regulations.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>Financial Reconciliation:</strong> Processed high-volume Credit Notes and financial claims, maintaining 100% data traceability via SAP.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>Core Operations:</strong> Managed comprehensive reverse logistics across 14 divisions.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop connecting line for alternating layout -->
+                    <div class="hidden md:block absolute left-1/2 top-0 bottom-[-3rem] w-0.5 bg-slate-700 -ml-[1px]"></div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative md:flex items-center justify-between reveal">
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[43px] md:left-1/2 md:-ml-3 w-6 h-6 rounded-full bg-dark border-4 border-primary z-10 shadow-[0_0_10px_#0ea5e9]"></div>
+                    
+                    <!-- Content Left (Card for desktop) -->
+                    <div class="w-full md:w-5/12 pl-8 md:pl-0 md:pr-8 md:text-right order-2 md:order-1">
+                        <div class="glass-card p-6 rounded-xl md:text-left">
+                             <!-- Mobile Header -->
+                             <div class="md:hidden mb-4 border-b border-gray-700 pb-4">
+                                <h4 class="text-xl font-bold text-white">Supervisor - DC Operations</h4>
+                                <p class="text-primary font-medium">Reliance Retail Limited</p>
+                                <p class="text-gray-500 text-sm mt-1">April 2021 - February 2024</p>
+                            </div>
+                            <ul class="text-gray-400 space-y-3 text-sm text-left">
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>Operational Excellence:</strong> Optimized daily tasks, maintaining peak operational efficiency above 99.2%.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>End-to-End Fulfilment:</strong> Supervised automated picking, unit movements, and outbound dispatch with rigorous FEFO/FIFO compliance.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>Advanced SAP Execution:</strong> Directed indent verification, systematic delivery configuration, and batch label generation.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chevron-right text-primary text-xs mt-1 mr-2"></i>
+                                    <span><strong>Inventory Control:</strong> Spearheaded counts/checks, achieving variance reduction down to < 0.05%.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Content Right (Info for desktop) -->
+                    <div class="hidden md:block w-5/12 text-left pl-8 order-1 md:order-2">
+                        <h4 class="text-xl font-bold text-white">Supervisor - DC Operations</h4>
+                        <p class="text-primary font-medium">Reliance Retail Limited</p>
+                        <p class="text-gray-500 text-sm mt-1"><i class="far fa-calendar-alt mr-2"></i>April 2021 - February 2024</p>
+                        <p class="text-gray-500 text-sm"><i class="fas fa-map-marker-alt mr-2"></i>Gwdla Pochampally, Hyderabad</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra Details Section -->
+    <section id="extra" class="py-24 bg-slate-900/50 relative border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-12">
+                
+                <!-- Languages & Details -->
+                <div class="reveal">
+                    <h3 class="font-heading text-2xl font-bold text-white mb-8 flex items-center justify-center">
+                        <i class="fas fa-globe text-primary mr-3 text-3xl"></i> Languages
+                    </h3>
+                    <div class="flex gap-4 mb-12">
+                        <div class="w-1/3 glass-card p-4 rounded-xl text-center">
+                            <span class="block text-xl font-bold text-white mb-1">English</span>
+                            <span class="text-xs text-primary uppercase tracking-wider">Professional</span>
+                        </div>
+                        <div class="w-1/3 glass-card p-4 rounded-xl text-center">
+                            <span class="block text-xl font-bold text-white mb-1">Telugu</span>
+                            <span class="text-xs text-primary uppercase tracking-wider">Native</span>
+                        </div>
+                        <div class="w-1/3 glass-card p-4 rounded-xl text-center">
+                            <span class="block text-xl font-bold text-white mb-1">Hindi</span>
+                            <span class="text-xs text-primary uppercase tracking-wider">Fluent</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-xl text-center bg-gradient-to-br from-card to-slate-800 border-primary/30">
+                        <i class="fas fa-quote-left text-4xl text-primary/30 mb-4"></i>
+                        <p class="text-lg italic text-gray-300">
+                            "Committed to integrating advanced technical systems with strong operational leadership to drive supply chain excellence."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="bg-dark pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-4">Get In <span class="text-primary">Touch</span></h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full mb-8"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Open for new opportunities in Supply Chain and Operations. Feel free to reach out via email.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center gap-6 mb-16 reveal">
+                <a href="mailto:tadkolnaveen6@gmail.com" class="glass-card flex items-center p-6 rounded-xl hover:bg-slate-800/80 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-envelope text-xl text-primary"></i>
+                    </div>
+                    <div>
+                        <span class="block text-sm text-gray-400">Email Me</span>
+                        <span class="text-lg font-medium text-white">tadkolnaveen6@gmail.com</span>
+                    </div>
+                </a>
+
+                <div class="glass-card flex items-center p-6 rounded-xl">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                        <i class="fas fa-map-marker-alt text-xl text-primary"></i>
+                    </div>
+                    <div>
+                        <span class="block text-sm text-gray-400">Location</span>
+                        <span class="text-lg font-medium text-white">Hyderabad, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    &copy; 2026 Tadkol Naveen. All Rights Reserved.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-card flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-card flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Navbar Scroll Effect ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-card/90', 'backdrop-blur-md', 'shadow-lg');
+                    navbar.classList.remove('py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('bg-card/90', 'backdrop-blur-md', 'shadow-lg');
+                    navbar.classList.remove('py-2');
+                    navbar.classList.add('py-4');
+                }
+            });
+
+            // --- Mobile Menu Toggle ---
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+            // Close mobile menu on link click
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // --- Scroll Reveal Animations ---
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left');
+            
+            const revealCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+            
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // --- Typewriter Effect ---
+            const phrases = ["Senior Operations Supervisor.", "Supply Chain Expert.", "Data Automation Specialist."];
+            let i = 0;
+            let j = 0;
+            let currentPhrase = [];
+            let isDeleting = false;
+            let isEnd = false;
+            const textDisplay = document.getElementById('typewriter');
+
+            function loop() {
+                isEnd = false;
+                textDisplay.innerHTML = currentPhrase.join('');
+
+                if (i < phrases.length) {
+                    if (!isDeleting && j <= phrases[i].length) {
+                        currentPhrase.push(phrases[i][j]);
+                        j++;
+                        textDisplay.innerHTML = currentPhrase.join('');
+                    }
+
+                    if (isDeleting && j <= phrases[i].length) {
+                        currentPhrase.pop(phrases[i][j]);
+                        j--;
+                        textDisplay.innerHTML = currentPhrase.join('');
+                    }
+
+                    if (j == phrases[i].length) {
+                        isEnd = true;
+                        isDeleting = true;
+                    }
+
+                    if (isDeleting && j === 0) {
+                        currentPhrase = [];
+                        isDeleting = false;
+                        i++;
+                        if (i == phrases.length) {
+                            i = 0;
+                        }
+                    }
+                }
+                const spedUp = Math.random() * (80 - 50) + 50;
+                const normalSpeed = Math.random() * (200 - 100) + 100;
+                const time = isEnd ? 2000 : isDeleting ? spedUp : normalSpeed;
+                setTimeout(loop, time);
+            }
+            loop();
+
+            // --- Interactive Particle Canvas ---
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Mouse interaction
+            const mouse = {
+                x: null,
+                y: null,
+                radius: 150
+            };
+            
+            window.addEventListener('mousemove', function(event) {
+                mouse.x = event.x;
+                mouse.y = event.y;
+            });
+            window.addEventListener('mouseout', function() {
+                mouse.x = undefined;
+                mouse.y = undefined;
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 1;
+                    this.baseX = this.x;
+                    this.baseY = this.y;
+                    this.density = (Math.random() * 30) + 1;
+                    this.vx = (Math.random() - 0.5) * 1;
+                    this.vy = (Math.random() - 0.5) * 1;
+                }
+                
+                draw() {
+                    ctx.fillStyle = 'rgba(14, 165, 233, 0.4)'; // Primary color with opacity
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    // Bounce off edges
+                    if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+                    if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+
+                    // Mouse interaction
+                    if (mouse.x != null) {
+                        let dx = mouse.x - this.x;
+                        let dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        let forceDirectionX = dx / distance;
+                        let forceDirectionY = dy / distance;
+                        let maxDistance = mouse.radius;
+                        let force = (maxDistance - distance) / maxDistance;
+                        let directionX = forceDirectionX * force * this.density;
+                        let directionY = forceDirectionY * force * this.density;
+                        
+                        if (distance < mouse.radius) {
+                            this.x -= directionX;
+                            this.y -= directionY;
+                        }
+                    }
+                    this.draw();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                let numberOfParticles = (canvas.width * canvas.height) / 9000;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                }
+                connectParticles();
+                requestAnimationFrame(animateParticles);
+            }
+
+            function connectParticles() {
+                let opacityValue = 1;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a; b < particles.length; b++) {
+                        let distance = ((particles[a].x - particles[b].x) * (particles[a].x - particles[b].x))
+                                    + ((particles[a].y - particles[b].y) * (particles[a].y - particles[b].y));
+                        
+                        if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                            opacityValue = 1 - (distance / 20000);
+                            ctx.strokeStyle = 'rgba(14, 165, 233,' + opacityValue * 0.2 + ')';
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            initParticles();
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
